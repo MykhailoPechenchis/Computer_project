@@ -1,0 +1,10 @@
+# Силогізм і modus ponens
+AXIOM A1 (-> P Q)
+AXIOM A2 (-> Q R)
+AXIOM A3 P
+GOAL R
+STEP 1 (-> P Q) RULE axiom A1
+STEP 2 (-> Q R) RULE axiom A2
+STEP 3 (-> P R) RULE taut 1 2
+STEP 4 P RULE axiom A3
+STEP 5 R RULE mp 4 3

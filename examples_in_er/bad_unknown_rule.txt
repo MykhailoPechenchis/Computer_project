@@ -1,0 +1,4 @@
+# Помилка: правила magic не існує
+AXIOM A P
+GOAL P
+STEP 1 P RULE magic 1

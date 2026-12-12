@@ -1,0 +1,4 @@
+# Помилка: усі кроки правильні, але доведено не те
+AXIOM A P
+GOAL Q
+STEP 1 P RULE axiom A

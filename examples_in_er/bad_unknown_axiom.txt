@@ -1,0 +1,4 @@
+# Помилка: аксіоми B немає
+AXIOM A P
+GOAL P
+STEP 1 P RULE axiom B

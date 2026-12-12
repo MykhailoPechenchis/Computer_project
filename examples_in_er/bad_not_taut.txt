@@ -1,0 +1,5 @@
+# Помилка: з (| P Q) не випливає P
+AXIOM A (| P Q)
+GOAL P
+STEP 1 (| P Q) RULE axiom A
+STEP 2 P RULE taut 1
