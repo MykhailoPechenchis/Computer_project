@@ -1,6 +1,6 @@
 from parser_ import parse_formula
 from truth_table import get_atoms, evaluate, make_truth_table
-from fol_tools import substitute, replacing, is_free, has_var
+from var_func import substitute, replacing, is_free, has_var
 
 
 def check_proof(axioms, goal, steps):
