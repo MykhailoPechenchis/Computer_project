@@ -1,4 +1,1 @@
-# Помилка у вводі: не закрита дужка
-AXIOM A (-> P Q
-GOAL Q
-STEP 1 Q RULE axiom A
+
