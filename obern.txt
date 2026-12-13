@@ -1,0 +1,21 @@
+AXIOM assoc (forall x (forall y (forall z (= (* (* x y) z) (* x (* y z))))))
+AXIOM left_id (forall x (= (* e x) x))
+AXIOM right_id (forall x (= (* x e) x))
+AXIOM c_a (= (* c a) e)
+AXIOM a_b (= (* a b) e)
+GOAL (= b c)
+
+STEP 1 (forall x (forall y (forall z (= (* (* x y) z) (* x (* y z)))))) RULE axiom assoc
+STEP 2 (forall x (= (* e x) x)) RULE axiom left_id
+STEP 3 (forall x (= (* x e) x)) RULE axiom right_id
+STEP 4 (= (* c a) e) RULE axiom c_a
+STEP 5 (= (* a b) e) RULE axiom a_b
+STEP 6 (forall y (forall z (= (* (* c y) z) (* c (* y z))))) RULE inst 1 c
+STEP 7 (forall z (= (* (* c a) z) (* c (* a z)))) RULE inst 6 a
+STEP 8 (= (* (* c a) b) (* c (* a b))) RULE inst 7 b
+STEP 9 (= (* e b) (* c (* a b))) RULE rewrite 4 8
+STEP 10 (= (* e b) (* c e)) RULE rewrite 5 9
+STEP 11 (= (* e b) b) RULE inst 2 b
+STEP 12 (= (* c e) c) RULE inst 3 c
+STEP 13 (= b (* c e)) RULE rewrite 11 10
+STEP 14 (= b c) RULE rewrite 12 13

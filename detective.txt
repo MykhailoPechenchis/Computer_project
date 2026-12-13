@@ -1,0 +1,21 @@
+AXIOM one_of (| (Guilty anna) (| (Guilty bob) (Guilty carl)))
+AXIOM town (forall x (-> (Guilty x) (InTown x)))
+AXIOM alibi (~ (InTown anna))
+AXIOM key (forall x (-> (Guilty x) (HasKey x)))
+AXIOM nokey (~ (HasKey bob))
+GOAL (exists x (& (Guilty x) (InTown x)))
+
+STEP 1 (| (Guilty anna) (| (Guilty bob) (Guilty carl))) RULE axiom one_of
+STEP 2 (forall x (-> (Guilty x) (InTown x))) RULE axiom town
+STEP 3 (~ (InTown anna)) RULE axiom alibi
+STEP 4 (forall x (-> (Guilty x) (HasKey x))) RULE axiom key
+STEP 5 (~ (HasKey bob)) RULE axiom nokey
+STEP 6 (-> (Guilty anna) (InTown anna)) RULE inst 2 anna
+STEP 7 (~ (Guilty anna)) RULE taut 6 3
+STEP 8 (-> (Guilty bob) (HasKey bob)) RULE inst 4 bob
+STEP 9 (~ (Guilty bob)) RULE taut 8 5
+STEP 10 (Guilty carl) RULE taut 1 7 9
+STEP 11 (-> (Guilty carl) (InTown carl)) RULE inst 2 carl
+STEP 12 (InTown carl) RULE mp 10 11
+STEP 13 (& (Guilty carl) (InTown carl)) RULE taut 10 12
+STEP 14 (exists x (& (Guilty x) (InTown x))) RULE witness 13 carl

@@ -1,0 +1,12 @@
+AXIOM add_zero (forall x (= (+ x 0) x))
+AXIOM add_succ (forall x (forall y (= (+ x (S y)) (S (+ x y)))))
+GOAL (= (+ (S (S 0)) (S (S 0))) (S (S (S (S 0)))))
+
+STEP 1 (forall x (= (+ x 0) x)) RULE axiom add_zero
+STEP 2 (forall x (forall y (= (+ x (S y)) (S (+ x y))))) RULE axiom add_succ
+STEP 3 (= (+ (S (S 0)) 0) (S (S 0))) RULE inst 1 (S (S 0))
+STEP 4 (forall y (= (+ (S (S 0)) (S y)) (S (+ (S (S 0)) y)))) RULE inst 2 (S (S 0))
+STEP 5 (= (+ (S (S 0)) (S (S 0))) (S (+ (S (S 0)) (S 0)))) RULE inst 4 (S 0)
+STEP 6 (= (+ (S (S 0)) (S 0)) (S (+ (S (S 0)) 0))) RULE inst 4 0
+STEP 7 (= (+ (S (S 0)) (S 0)) (S (S (S 0)))) RULE rewrite 3 6
+STEP 8 (= (+ (S (S 0)) (S (S 0))) (S (S (S (S 0))))) RULE rewrite 7 5
