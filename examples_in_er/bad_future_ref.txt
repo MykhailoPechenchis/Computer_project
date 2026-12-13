@@ -1,7 +1,0 @@
-# Помилка: крок 1 посилається на рядки 2 і 3, яких ще немає
-AXIOM A1 P
-AXIOM A2 (-> P Q)
-GOAL Q
-STEP 1 Q RULE mp 2 3
-STEP 2 P RULE axiom A1
-STEP 3 (-> P Q) RULE axiom A2

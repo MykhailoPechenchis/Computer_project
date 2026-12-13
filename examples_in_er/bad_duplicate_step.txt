@@ -1,5 +1,0 @@
-# Помилка у вводі: номер кроку повторюється
-AXIOM A P
-GOAL P
-STEP 1 P RULE axiom A
-STEP 1 P RULE axiom A

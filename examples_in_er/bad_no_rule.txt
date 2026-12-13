@@ -1,4 +1,0 @@
-# Помилка у вводі: у кроці немає RULE
-AXIOM A P
-GOAL P
-STEP 1 P axiom A
