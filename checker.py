@@ -1,6 +1,6 @@
 from parser_ import parse_formula
 from truth_table import get_atoms, evaluate, make_truth_table
-from fol_tools import substitute, replace_subterm, is_free, has_var
+from fol_tools import substitute, replacing, is_free, has_var
 
 
 def check_proof(axioms, goal, steps):
@@ -67,7 +67,7 @@ def check_proof(axioms, goal, steps):
             eq = proven[int(args[0])]
             old_line = proven[int(args[1])]
             if eq[0] == '=' and not has_var(eq):
-                if replace_subterm(old_line, eq[1], eq[2]) == formula:
+                if replacing(old_line, eq[1], eq[2]) == formula:
                     ok = True
         if not ok:
             print(f"Помилка у {num}, правило '{rule}' застосовано неправильно")
