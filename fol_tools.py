@@ -12,14 +12,14 @@ def substitute(formula, var, term):
 
 
 
-def replace_subterm(formula, old, new):
+def replacing(formula, old, new):
     if formula == old:
         return new
     if isinstance(formula, str):
         return formula
     result = [formula[0]]
     for part in formula[1:]:
-        result.append(replace_subterm(part, old, new))
+        result.append(replacing(part, old, new))
     return result
 
 
