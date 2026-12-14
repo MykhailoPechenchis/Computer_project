@@ -5,11 +5,10 @@
 
 ## Запуск
 
-Потрібен лише Python 3, сторонніх бібліотек немає.
 
 ```bash
 python main.py 2plus2.txt     # перевірити файл
-python main.py                # програма спитає назву файлу
+python main.py                # спитає назву файлу
 python main.py --rules        # список правил
 python main.py --format       # приклад формату файлу
 python main.py -h             # довідка
