@@ -1,0 +1,8 @@
+AXIOM all_mortal (forall x (-> (Human x) (Mortal x)))
+AXIOM socrates_human (Human socrates)
+GOAL (Mortal socrates)
+
+STEP 1 (forall x (-> (Human x) (Mortal x))) RULE axiom all_mortal
+STEP 2 (Human socrates) RULE axiom socrates_human
+STEP 3 (-> (Human socrates) (Mortal socrates)) RULE inst 1 socrates
+STEP 4 (Mortal socrates) RULE mp 2 3

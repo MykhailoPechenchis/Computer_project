@@ -1,0 +1,7 @@
+AXIOM rain_wet (-> Rain Wet)
+AXIOM is_wet Wet
+GOAL Rain
+
+STEP 1 (-> Rain Wet) RULE axiom rain_wet
+STEP 2 Wet RULE axiom is_wet
+STEP 3 Rain RULE taut 1 2

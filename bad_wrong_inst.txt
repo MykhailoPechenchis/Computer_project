@@ -1,0 +1,5 @@
+AXIOM all_human (forall x (Human x))
+GOAL (Human bob)
+
+STEP 1 (forall x (Human x)) RULE axiom all_human
+STEP 2 (Human bob) RULE inst 1 alice
